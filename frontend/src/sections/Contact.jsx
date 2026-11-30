@@ -244,56 +244,56 @@ function Contact() {
 
               <form onSubmit={handleSubmit} className="modern-form">
                 <div className="form-group-row">
-                  <div className="form-field">
-                    <label htmlFor="name">{t("contact.fullName")} *</label>
+                  <div className="form-field-float">
                     <input
                       id="name"
                       type="text"
                       name="name"
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="e.g. John Doe"
+                      placeholder=" "
                       required
                     />
+                    <label htmlFor="name">{t("contact.fullName")} *</label>
                   </div>
 
-                  <div className="form-field">
-                    <label htmlFor="email">{t("contact.emailAddress")} *</label>
+                  <div className="form-field-float">
                     <input
                       id="email"
                       type="email"
                       name="email"
                       value={form.email}
                       onChange={handleChange}
-                      placeholder="e.g. john@example.com"
+                      placeholder=" "
                       required
                     />
+                    <label htmlFor="email">{t("contact.emailAddress")} *</label>
                   </div>
                 </div>
 
-                <div className="form-field">
-                  <label htmlFor="subject">{t("contact.subject")}</label>
+                <div className="form-field-float">
                   <input
                     id="subject"
                     type="text"
                     name="subject"
                     value={form.subject}
                     onChange={handleChange}
-                    placeholder="e.g. Full-Stack Developer Position / Project Quote"
+                    placeholder=" "
                   />
+                  <label htmlFor="subject">{t("contact.subject")}</label>
                 </div>
 
-                <div className="form-field">
-                  <label htmlFor="message">Message *</label>
+                <div className="form-field-float">
                   <textarea
                     id="message"
                     name="message"
                     rows="5"
                     value={form.message}
                     onChange={handleChange}
-                    placeholder={t("contact.messagePlaceholder")}
+                    placeholder=" "
                     required
                   ></textarea>
+                  <label htmlFor="message">Message *</label>
                 </div>
 
                 <button

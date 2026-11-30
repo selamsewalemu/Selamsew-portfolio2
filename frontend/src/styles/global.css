@@ -3509,3 +3509,373 @@ button { font-family: inherit; cursor: pointer; }
     font-size: clamp(1.4rem, 6vw, 2rem) !important;
   }
 }
+
+/* ==========================================================================
+   OVERHAUL 2026 — KEYFRAME ADDITIONS
+   ========================================================================== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes roleFade {
+  0%   { opacity: 0; transform: translateY(8px); }
+  15%  { opacity: 1; transform: translateY(0); }
+  85%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+
+::selection { background: #6366f1; color: #fff; }
+
+/* ==========================================================================
+   HERO — ANIMATED ROLE TEXT
+   ========================================================================== */
+.hero-role-animated {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 16px;
+  animation: roleFade 3s ease-in-out forwards;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   HERO — SPINNING GLOW RING AROUND PHOTO
+   ========================================================================== */
+.hero-photo-ring-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-photo-ring-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #6366f1, #8b5cf6, #06b6d4, #6366f1);
+  animation: spin 4s linear infinite;
+  z-index: -1;
+}
+
+/* ==========================================================================
+   HERO — FLOATING TECH PILLS (desktop)
+   ========================================================================== */
+.hero-floating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  position: absolute;
+  z-index: 3;
+}
+
+.hero-pill-top    { top: -16px;   left: 50%; transform: translateX(-50%); }
+.hero-pill-right  { right: -68px; top: 50%;  transform: translateY(-50%); }
+.hero-pill-bottom { bottom: -16px; left: 50%; transform: translateX(-50%); }
+.hero-pill-left   { left: -68px;  top: 50%;  transform: translateY(-50%); }
+
+/* Mobile: hide floating pills, show pill row below */
+@media (max-width: 768px) {
+  .hero-pill-top,
+  .hero-pill-right,
+  .hero-pill-bottom,
+  .hero-pill-left { display: none; }
+
+  .hero-tech-pills-mobile {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 769px) {
+  .hero-tech-pills-mobile { display: none; }
+}
+
+/* ==========================================================================
+   SKILLS — ACCORDION
+   ========================================================================== */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 900px;
+  margin: 32px auto 0;
+}
+
+.accordion-item {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.accordion-item.open { border-color: var(--accent-primary); }
+
+.accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: left;
+}
+
+.accordion-header:hover { background: var(--primary-glow); }
+
+.accordion-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.accordion-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.accordion-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.accordion-label {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.accordion-sublabel {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.accordion-preview-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.acc-preview-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.accordion-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+}
+
+.accordion-chevron.open { transform: rotate(180deg); }
+
+.accordion-body {
+  padding: 0 20px 20px;
+  animation: fadeInUp 0.25s ease-out forwards;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 18px;
+}
+
+.accordion-footer-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .accordion-preview-pills { display: none; }
+  .accordion-header { padding: 14px 16px; }
+  .accordion-sublabel { display: none; }
+}
+
+/* ==========================================================================
+   EDUCATION — TIMELINE CONNECTOR
+   ========================================================================== */
+.edu-timeline-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  margin: 4px 0;
+}
+
+.edu-connector-line {
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
+}
+
+.edu-connector-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* ==========================================================================
+   PROJECTS — GRADIENT HEADER BAND + HOVER GLOW BORDER
+   ========================================================================== */
+.project-img-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(99,102,241,0.25) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.project-card-glass:hover {
+  box-shadow: var(--card-shadow-hover), 0 0 0 1.5px var(--accent-primary);
+}
+
+/* ==========================================================================
+   CONTACT — FLOATING LABEL INPUTS
+   ========================================================================== */
+.form-field-float {
+  position: relative;
+  padding-top: 20px;
+}
+
+.form-field-float input,
+.form-field-float textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-input);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-size: var(--text-sm);
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.form-field-float label {
+  position: absolute;
+  left: 16px;
+  top: 32px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-subtle);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background: var(--bg-input);
+  padding: 0 4px;
+}
+
+.form-field-float input:focus,
+.form-field-float textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.5);
+}
+
+.form-field-float input:focus ~ label,
+.form-field-float input:not(:placeholder-shown) ~ label,
+.form-field-float textarea:focus ~ label,
+.form-field-float textarea:not(:placeholder-shown) ~ label {
+  top: 4px;
+  font-size: 0.72rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   FOOTER — NAV LINKS + BUILT-WITH LINE
+   ========================================================================== */
+.footer-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-nav-btn {
+  background: none;
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.footer-nav-btn:hover {
+  color: var(--primary);
+  background: var(--primary-glow);
+}
+
+.footer-built-with-line {
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  width: 100%;
+  text-align: center;
+  padding: 10px 20px 0;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   GLOBAL — INTERACTIVE ELEMENT TRANSITIONS
+   ========================================================================== */
+a, button, input, textarea, select {
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease,
+              box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Nav logo glow */
+.nav-logo-glow:hover .logo-name { color: var(--primary); }
+
+/* Hire-me button subtle text fix */
+@media (min-width: 481px) {
+  .hire-text { display: inline; }
+}

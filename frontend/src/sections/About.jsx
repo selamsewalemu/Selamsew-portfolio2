@@ -67,7 +67,7 @@ function About() {
 
         {/* TWO-COLUMN BIO */}
         <div className="about-grid">
-          <div className="about-bio-card">
+          <div className="about-bio-card glass-card">
             <h3 className="card-headline">{t("about.summaryTitle")}</h3>
             <p className="paragraph">{t("about.summaryText1")}</p>
             <p className="paragraph">{t("about.summaryText2")}</p>
@@ -98,7 +98,7 @@ function About() {
           </div>
 
           {/* QUICK FACTS & INFO */}
-          <div className="about-facts-card">
+          <div className="about-facts-card glass-card">
             <h3 className="card-headline">{t("about.quickFacts")}</h3>
 
             <div className="facts-list">
@@ -172,7 +172,7 @@ function About() {
         {/* 4 CORE ENGINEERING PILLARS */}
         <div className="core-strengths-grid">
           {coreStrengths.map((item, idx) => (
-            <div key={idx} className="strength-card">
+            <div key={idx} className="strength-card glass-card">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
                 <div
                   className="strength-icon-wrap"
