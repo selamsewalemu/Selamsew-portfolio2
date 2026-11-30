@@ -26,7 +26,7 @@ const resources = {
         role: "Computer Engineer",
         subRole: "SysAdmin & IT Support | Full-Stack Developer",
         description:
-          "Computer Engineer keeping ERP uptime at 100% while shipping production full-stack applications — from PostgreSQL schemas to React UIs.",
+          "Computer Engineer maintaining 100% ERP uptime at Tibeb while shipping full-stack production apps — PostgreSQL to React, C# to Node.js.",
         exploreProjects: "Projects",
         getInTouch: "Contact Me",
         downloadCV: "Download CV",
@@ -51,9 +51,9 @@ const resources = {
         subtitle: "ERP Infrastructure • Database Engineering • Full-Stack Development",
         summaryTitle: "Executive Summary",
         summaryText1:
-          "B.Sc. Computer Engineer (DMU '24) serving as System Administrator at Tibeb Design & Build — responsible for 100% ERP uptime, network security, and enterprise database operations.",
+          "B.Sc. Computer Engineer (DMU '24) serving as System Administrator at Tibeb Design & Build — accountable for 100% ERP uptime, network security hardening, and enterprise database operations.",
         summaryText2:
-          "AAU-certified Full-Stack Developer ('26) with five shipped production apps spanning React 19, Node.js, PostgreSQL, ASP.NET Core, and real-time Socket.io systems.",
+          "AAU-certified Full-Stack Developer ('26) with five shipped production apps spanning React 19, Node.js, PostgreSQL, ASP.NET Core 10, and real-time Socket.io architectures.",
         objectiveTitle: "Focus",
         objectiveText:
           "Securing enterprise infrastructure while building the full-stack systems that run on top of it.",

@@ -176,20 +176,20 @@ function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="social-btn"
-                    title="GitBranch"
+                    title="GitHub"
                   >
                     <GitBranch size={18} />
-                    <span>GitBranch</span>
+                    <span>GitHub</span>
                   </a>
                   <a
                     href={personalInfo.Globe}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="social-btn"
-                    title="Globe"
+                    title="LinkedIn"
                   >
                     <Globe size={18} />
-                    <span>Globe</span>
+                    <span>LinkedIn</span>
                   </a>
                   <a
                     href={personalInfo.telegram}

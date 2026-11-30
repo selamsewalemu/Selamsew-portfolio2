@@ -5,6 +5,12 @@ import { Briefcase, MapPin, CheckCircle2 } from "lucide-react";
 function Experience() {
   const { t } = useTranslation();
 
+  // Pair experiences: [item0, item1], [item2, item3], [item4, null]
+  const rows = [];
+  for (let i = 0; i < experience.length; i += 2) {
+    rows.push([experience[i], experience[i + 1] || null]);
+  }
+
   return (
     <section id="experience" className="section-padding experience-section">
       <div className="section-container">
@@ -16,21 +22,28 @@ function Experience() {
           <p className="section-subtitle">{t("experience.subtitle")}</p>
         </div>
 
-        {/* ALTERNATING TIMELINE */}
-        <div className="experience-timeline-alt">
-          <div className="timeline-alt-line" aria-hidden="true" />
-          {experience.map((item, idx) => (
-            <div
-              key={idx}
-              className={`timeline-alt-item ${idx % 2 === 0 ? "timeline-alt-left" : "timeline-alt-right"}`}
-            >
-              <div className="timeline-alt-node">
-                <div className="timeline-alt-pin">
-                  <Briefcase size={14} />
+        {/* TWO-CARDS-PER-ROW TIMELINE */}
+        <div className="exp-two-col-timeline">
+          {/* Vertical center line */}
+          <div className="exp-tcl-line" aria-hidden="true" />
+
+          {rows.map(([left, right], rowIdx) => (
+            <div key={rowIdx} className="exp-tcl-row">
+              {/* LEFT CARD */}
+              <div className="exp-tcl-side exp-tcl-side--left">
+                <ExperienceCard item={left} />
+              </div>
+
+              {/* CENTER DOT */}
+              <div className="exp-tcl-node">
+                <div className="exp-tcl-dot">
+                  <Briefcase size={13} />
                 </div>
               </div>
-              <div className="timeline-alt-card">
-                <ExperienceCard item={item} />
+
+              {/* RIGHT CARD */}
+              <div className="exp-tcl-side exp-tcl-side--right">
+                {right ? <ExperienceCard item={right} /> : null}
               </div>
             </div>
           ))}
@@ -43,7 +56,7 @@ function Experience() {
 function ExperienceCard({ item }) {
   return (
     <div className="exp-card">
-      {/* Period + badge on top */}
+      {/* Period + badge */}
       <div className="exp-card-period">
         <span className="exp-date-text">{item.period}</span>
         {item.badge && <span className="exp-type-label">{item.badge}</span>}

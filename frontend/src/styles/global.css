@@ -3879,3 +3879,109 @@ a, button, input, textarea, select {
 @media (min-width: 481px) {
   .hire-text { display: inline; }
 }
+
+/* ==========================================================================
+   EXPERIENCE — Two cards per row, center dot + line
+   ========================================================================== */
+
+.exp-two-col-timeline {
+  position: relative;
+  max-width: 1060px;
+  margin: 56px auto 0;
+}
+
+/* Gradient vertical center line */
+.exp-tcl-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--accent-primary) 8%,
+    var(--accent-secondary) 92%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Each row: left card | center dot | right card */
+.exp-tcl-row {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Card sides */
+.exp-tcl-side--left  { padding-right: 28px; }
+.exp-tcl-side--right { padding-left: 28px; }
+
+/* Center dot column */
+.exp-tcl-node {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+.exp-tcl-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow:
+    0 0 0 4px var(--bg-main),
+    0 0 0 6px var(--accent-primary),
+    0 0 20px rgba(99, 102, 241, 0.4);
+  z-index: 2;
+  position: relative;
+}
+
+/* Mobile: single column with dot on left */
+@media (max-width: 860px) {
+  .exp-tcl-line { display: none; }
+
+  .exp-tcl-row {
+    grid-template-columns: 36px 1fr;
+    grid-template-rows: auto auto;
+    margin-bottom: 24px;
+  }
+
+  /* Dot: left column, spans both rows */
+  .exp-tcl-node {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    padding-top: 14px;
+    align-items: flex-start;
+  }
+  .exp-tcl-dot { width: 32px; height: 32px; }
+
+  /* Left card: row 1 */
+  .exp-tcl-side--left {
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: 0;
+    padding-left: 12px;
+    padding-bottom: 16px;
+  }
+
+  /* Right card: row 2 */
+  .exp-tcl-side--right {
+    grid-column: 2;
+    grid-row: 2;
+    padding-left: 12px;
+    padding-right: 0;
+  }
+}

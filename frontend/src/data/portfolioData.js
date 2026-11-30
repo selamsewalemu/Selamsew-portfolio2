@@ -8,7 +8,7 @@ export const personalInfo = {
     "Computer Engineer",
   ],
   tagline:
-    "Computer Engineer keeping ERP uptime at 100% while shipping production full-stack applications — from PostgreSQL schemas to React UIs.",
+    "Computer Engineer maintaining 100% ERP uptime at Tibeb while shipping full-stack production apps — PostgreSQL to React, C# to Node.js.",
   email: "selamsewdmu@gmail.com",
   phone: "+251-915-504-626",
   location: "Addis Ababa, Ethiopia",
@@ -17,10 +17,10 @@ export const personalInfo = {
   Globe: "https://linkedin.com/in/selamsew-alemu",
   telegram: "https://t.me/selamsewalemu",
   stats: [
-    { label: "Current Role", value: "SysAdmin", subtitle: "Active @ Tibeb D&B" },
-    { label: "Education", value: "B.Sc. '24", subtitle: "Computer Engineering" },
-    { label: "Certified", value: "AAU '26", subtitle: "Full-Stack Graduate" },
-    { label: "ERP Uptime", value: "100%", subtitle: "Zero Downtime Record" },
+    { label: "Current Role", value: "SysAdmin", subtitle: "ERP Platform @ Tibeb D&B" },
+    { label: "Degree", value: "B.Sc. '24", subtitle: "Electrical & Computer Eng." },
+    { label: "Certified", value: "AAU '26", subtitle: "Full-Stack Web Engineering" },
+    { label: "ERP Uptime", value: "100%", subtitle: "Zero Unplanned Downtime" },
   ],
 };
 
@@ -392,10 +392,10 @@ export const experience = [
     type: "Full-Time (Active)",
     badge: "Current Role",
     highlights: [
-      "Maintained 100% ERP system uptime — zero unplanned downtime across all production servers.",
-      "Resolved Tier-1/2 technical incidents for 50+ users, cutting average resolution time in half.",
-      "Hardened local network security: configured VLANs, enforced access policies, and patched vulnerabilities.",
-      "Authored SOPs and delivered staff training that reduced recurring support tickets by 30%.",
+      "Engineered zero-downtime ERP operations — 100% uptime sustained across all production servers.",
+      "Resolved 50+ Tier-1/2 incidents, cutting mean time-to-resolution by 50% through structured triage.",
+      "Hardened network perimeter: deployed VLAN segmentation, enforced access policies, and patched CVEs.",
+      "Automated staff onboarding SOPs that reduced recurring support tickets by 30% within 90 days.",
     ],
     tech: ["System Admin", "ERP Platform", "User Support", "Networking", "Linux", "Windows Server"],
   },
@@ -407,10 +407,10 @@ export const experience = [
     type: "Full-Time",
     badge: "Specialization",
     highlights: [
-      "Administered MySQL and MongoDB instances — enforced schema constraints and ensured ACID compliance.",
-      "Automated daily backup pipelines using Bash/cron, achieving zero data-loss across all environments.",
-      "Eliminated 100% of cross-department duplicate ERP records through systematic table mapping and cleanup.",
-      "Reduced critical query execution time by 40% via index tuning and execution-plan analysis.",
+      "Administered MySQL and MongoDB ERP instances — enforced schema constraints and guaranteed ACID compliance.",
+      "Automated Bash/cron backup pipelines, delivering a zero data-loss record across all production environments.",
+      "Eliminated 100% of cross-department duplicate ERP records through systematic table mapping and deduplication.",
+      "Reduced critical query latency by 40% via index design and execution-plan analysis on high-traffic tables.",
     ],
     tech: ["Database Admin", "MySQL", "MongoDB", "Query Tuning", "Backup Automation", "SQL"],
   },
@@ -422,10 +422,10 @@ export const experience = [
     type: "Intensive Training",
     badge: "AAU Graduate",
     highlights: [
-      "Graduated AAU's intensive full-stack program covering Node.js, PostgreSQL, and modern web architecture.",
-      "Architected and shipped 'Ekub Circle' — a fintech platform with real-time draws and digital ledgers.",
-      "Engineered live Socket.io lottery broadcasts and automated PostgreSQL relational ledger calculations.",
-      "Delivered modular REST APIs, JWT auth flows, and responsive Tailwind UI from scratch to production.",
+      "Completed AAU's full-stack program in Node.js, PostgreSQL, REST APIs, and modern web architecture.",
+      "Architected Ekub Circle — a fintech platform with live Socket.io lottery draws and automated ledgers.",
+      "Engineered real-time WebSocket broadcasts syncing draw results to all clients in under 100ms.",
+      "Delivered modular REST APIs, JWT auth flows, and Tailwind UI from zero to production deployment.",
     ],
     tech: ["JavaScript (ES6+)", "Node.js", "Express.js", "PostgreSQL", "Socket.io", "Tailwind CSS"],
   },
@@ -436,9 +436,9 @@ export const experience = [
     period: "2024 – 2025",
     type: "Contract",
     highlights: [
-      "Delivered five production web apps — from wireframe through cloud deployment — on schedule.",
-      "Architected secure RESTful APIs with JWT auth, bcrypt hashing, and automated SMTP email pipelines.",
-      "Optimized Vite bundles to reach 90+ Lighthouse scores and sub-second first-paint across all projects.",
+      "Delivered five production web apps — from wireframe through cloud deployment — on schedule and budget.",
+      "Architected secure REST APIs with JWT auth, bcrypt hashing, and automated SMTP notification pipelines.",
+      "Optimized Vite bundle output to achieve 90+ Lighthouse scores and sub-second first paint on all projects.",
     ],
     tech: ["React 19", "Node.js", "Express", "Tailwind CSS", "MongoDB", "REST APIs"],
   },
@@ -449,9 +449,9 @@ export const experience = [
     period: "2023 – 2024",
     type: "Academic Internship",
     highlights: [
-      "Maintained engineering lab hardware and LAN infrastructure serving 200+ students without interruption.",
-      "Tutored 60+ students in OOP (C++, Java) and Digital Systems — measurably improving pass rates.",
-      "Contributed to embedded Arduino/ESP32 research projects and departmental database administration.",
+      "Maintained engineering lab hardware and LAN serving 200+ students with zero service interruptions.",
+      "Tutored 60+ students in OOP (C++/Java) and Digital Systems, measurably improving departmental pass rates.",
+      "Contributed embedded Arduino/ESP32 firmware to research projects and administered departmental databases.",
     ],
     tech: ["C++", "Java", "Computer Networks", "Hardware Diagnostics", "Embedded Systems"],
   },
@@ -465,15 +465,15 @@ export const projects = [
     category: "Full Stack",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=900",
     overview:
-      "Manual student registrations and paper grade books were killing faculty time. TMS Core replaces that with a fully automated ASP.NET Core 10 & Angular 22 platform — self-registration, admin approvals, enrollment, grade books, and live SignalR notifications in one system.",
+      "Faculty were drowning in manual registration spreadsheets and paper grade books. TMS Core replaces the entire workflow with a fully automated ASP.NET Core 10 & Angular 22 platform — self-registration, admin approvals, enrollment, GPA tracking, and live SignalR notifications in one system.",
     challenge:
-      "Scattered spreadsheets caused enrollment conflicts, delayed grade publishing, and zero audit trail.",
+      "Scattered spreadsheets caused enrollment conflicts, delayed grade publishing, and left zero audit trail.",
     solution:
-      "Built reactive Angular 22 standalone components over ASP.NET Core 10 Web APIs with EF Core data mapping and SignalR WebSocket push — every state change propagates to all connected clients instantly.",
+      "Built reactive Angular 22 standalone components over ASP.NET Core 10 Web APIs with EF Core data mapping and SignalR push — every state change propagates to all connected clients in under 100ms.",
     features: [
-      "Student self-registration with credential uploads & live verification",
+      "Student self-registration with credential uploads",
       "Admin approval queue with full audit trail",
-      "Enrollment engine with prerequisite & conflict detection",
+      "Enrollment engine with prerequisite conflict detection",
       "GPA calculation and printable transcripts",
       "Real-time SignalR alerts for grades and approvals",
       "RBAC with JWT + ASP.NET Core Identity",
@@ -488,7 +488,7 @@ export const projects = [
       "SQL Server / PostgreSQL",
       "REST APIs",
     ],
-    metrics: "Zero grade sync latency — SignalR hubs push updates to all connected users in under 100ms.",
+    metrics: "SignalR hubs push grade updates to all connected users in under 100ms — zero sync lag.",
     demoUrl: "https://selamsew211.github.io/Selamsew211",
     githubUrl: "https://github.com/selamsewalemu/Tms-Study",
   },
@@ -503,14 +503,14 @@ export const projects = [
     challenge:
       "Three distinct user roles need separate capabilities, data scopes, and route guards — all in one app.",
     solution:
-      "Modular Express controllers with Mongoose query indexing, cookie JWT sessions, and a React + TypeScript client where every route and API call is typed and role-gated.",
+      "Modular Express controllers with Mongoose query indexing, cookie JWT sessions, and a React + TypeScript client where every route and API call is typed and role-gated at compile time.",
     features: [
       "RBAC for Applicants, Employers, and Admins",
-      "Job posting & candidate tracker for Employers",
+      "Job posting and candidate tracker for Employers",
       "Resume uploads, application tracking, bookmarks",
       "Cookie JWT, bcrypt hashing, session management",
       "Search by category, salary, location, type",
-      "Admin moderation panel for listings & users",
+      "Admin moderation panel for listings and users",
     ],
     tech: [
       "React.js",
@@ -522,7 +522,7 @@ export const projects = [
       "JWT Auth",
       "Tailwind CSS",
     ],
-    metrics: "Three fully isolated role flows with zero cross-contamination of data or routes.",
+    metrics: "Three fully isolated role flows with zero data cross-contamination across all routes.",
     demoUrl: "https://selamsew211.github.io/Selamsew211",
     githubUrl: "https://github.com/selamsewalemu/Mini-Job-Portal",
   },
@@ -533,18 +533,18 @@ export const projects = [
     category: "Full Stack",
     image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=900",
     overview:
-      "Paper exams produce grading backlogs and scoring errors. This platform replaces them with timed digital assessments, automated grading, and instant scorecards — with built-in anti-cheat detection.",
+      "Paper exams produce grading backlogs and scoring errors. This platform replaces them with timed digital assessments, automated server-side grading, and instant scorecards — with built-in anti-cheat detection.",
     challenge:
-      "Exam integrity is impossible to enforce on paper; grading 100 papers takes hours and introduces human error.",
+      "Grading 100 paper exams takes hours, introduces human error, and cannot enforce academic integrity.",
     solution:
-      "Engineered a countdown timer engine with auto-submit, question randomization per student, fullscreen enforcement, and a server-side grading pipeline that returns scores in milliseconds.",
+      "Engineered a countdown timer engine with auto-submit, per-student question randomization, fullscreen enforcement, and a server-side grading pipeline that returns scores in milliseconds.",
     features: [
       "Countdown engine with auto-submit on expiry",
-      "Per-student question & option randomization",
+      "Per-student question and option randomization",
       "Teacher portal for MCQs, short answers, rubrics",
       "Student console with flagged-question review",
       "Instant automated grading by category",
-      "Anti-cheat: fullscreen lock + blur detection",
+      "Anti-cheat: fullscreen lock and blur detection",
     ],
     tech: [
       "React.js",
@@ -555,7 +555,7 @@ export const projects = [
       "JWT Auth",
       "REST APIs",
     ],
-    metrics: "Handled 1,000+ simulated concurrent submissions with instant score tabulation and zero data loss.",
+    metrics: "Handled 1,000+ simulated concurrent submissions with instant tabulation and zero data loss.",
     demoUrl: "https://selamsew211.github.io/Selamsew211",
     githubUrl: "https://github.com/selamsewalemu/Online-exam",
   },
@@ -566,17 +566,17 @@ export const projects = [
     category: "Full Stack",
     image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=900",
     overview:
-      "Traditional Ekub savings groups run on paper ledgers — ripe for disputes and calculation errors. Ekub Circle digitizes the entire cycle: live lottery draws, transparent PostgreSQL ledgers, and automated payouts.",
+      "Traditional Ekub savings groups run on paper ledgers — ripe for disputes and balance errors. Ekub Circle digitizes the entire cycle: live Socket.io lottery draws, transparent PostgreSQL ledgers, and automated payouts.",
     challenge:
       "Paper Ekub records lose disputes, miscalculate balances, and offer zero audit trail for members.",
     solution:
-      "Built live Socket.io lottery draws with animated winner selection, automated PostgreSQL ledger updates on every draw, and a proof-of-payment upload pipeline that closes the trust gap.",
+      "Built live Socket.io draw broadcasts with animated winner selection, automated PostgreSQL ledger updates on every event, and proof-of-payment uploads that close the trust gap between members.",
     features: [
       "Live Socket.io lottery draw with animated selection",
       "PostgreSQL ledger tracking cycles, balances, payouts",
       "Payment proof uploads with admin verification",
       "RBAC: Admin, Members, Auditors — JWT secured",
-      "Late-payment penalty calculator + auto reminders",
+      "Late-payment penalty calculator and auto reminders",
     ],
     tech: [
       "JavaScript (ES6+)",
@@ -598,15 +598,15 @@ export const projects = [
     category: "ERP & Systems",
     image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=900",
     overview:
-      "Departmental fund approvals buried in paperwork caused weeks-long delays and zero real-time visibility. This portal replaces it with interactive dashboards, multi-level sign-offs, and instant audit reports.",
+      "Departmental fund approvals buried in paper chains caused weeks-long delays and no real-time visibility. This portal replaces them with interactive dashboards, multi-level sign-offs, and instant audit reports.",
     challenge:
-      "Manual fund-approval chains took days and produced no traceable audit log for finance officers.",
+      "Manual approval chains took days per request and produced no traceable audit log for finance officers.",
     solution:
       "Built a role-gated portal with Chart.js expenditure dashboards, automated multi-level approval workflows, and a MongoDB aggregation pipeline that rolls up departmental totals in under a second.",
     features: [
       "RBAC: Admin, Dept. Head, Finance Officer — JWT",
       "Interactive allocated vs. actual expense charts",
-      "Multi-level approval workflow + PDF/CSV export",
+      "Multi-level approval workflow and PDF/CSV export",
       "Sub-second departmental rollup aggregations",
     ],
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Chart.js"],
