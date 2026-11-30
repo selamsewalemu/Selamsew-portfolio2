@@ -78,6 +78,13 @@ function Education() {
           </div>
         </div>
 
+        {/* TIMELINE CONNECTOR */}
+        <div className="edu-timeline-connector" aria-hidden="true">
+          <div className="edu-connector-line" />
+          <div className="edu-connector-dot" />
+          <div className="edu-connector-line" />
+        </div>
+
         {/* 2. ADDIS ABABA UNIVERSITY (AAU) CARD — red brand accent preserved */}
         <div className="education-main-card edu-glass-card edu-aau-card">
           <div className="edu-card-header">

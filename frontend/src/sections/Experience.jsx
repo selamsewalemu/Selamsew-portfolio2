@@ -5,12 +5,6 @@ import { Briefcase, MapPin, CheckCircle2 } from "lucide-react";
 function Experience() {
   const { t } = useTranslation();
 
-  // Split into pairs so two cards sit side-by-side on each row
-  const rows = [];
-  for (let i = 0; i < experience.length; i += 2) {
-    rows.push([experience[i], experience[i + 1] || null]);
-  }
-
   return (
     <section id="experience" className="section-padding experience-section">
       <div className="section-container">
@@ -22,31 +16,22 @@ function Experience() {
           <p className="section-subtitle">{t("experience.subtitle")}</p>
         </div>
 
-        {/* TIMELINE */}
-        <div className="exp-timeline">
-          {/* Vertical center line */}
-          <div className="exp-timeline-line" aria-hidden="true" />
-
-          {rows.map((pair, rowIdx) => (
-            <div key={rowIdx} className="exp-pair-row">
-
-              {/* LEFT CARD */}
-              <div className="exp-card-wrap exp-card-wrap--left">
-                <ExperienceCard item={pair[0]} />
-              </div>
-
-              {/* CENTER DOT */}
-              <div className="exp-center-node">
-                <div className="exp-dot">
+        {/* ALTERNATING TIMELINE */}
+        <div className="experience-timeline-alt">
+          <div className="timeline-alt-line" aria-hidden="true" />
+          {experience.map((item, idx) => (
+            <div
+              key={idx}
+              className={`timeline-alt-item ${idx % 2 === 0 ? "timeline-alt-left" : "timeline-alt-right"}`}
+            >
+              <div className="timeline-alt-node">
+                <div className="timeline-alt-pin">
                   <Briefcase size={14} />
                 </div>
               </div>
-
-              {/* RIGHT CARD */}
-              <div className="exp-card-wrap exp-card-wrap--right">
-                {pair[1] && <ExperienceCard item={pair[1]} />}
+              <div className="timeline-alt-card">
+                <ExperienceCard item={item} />
               </div>
-
             </div>
           ))}
         </div>
@@ -88,7 +73,7 @@ function ExperienceCard({ item }) {
       {/* Tech tags */}
       <div className="exp-tags">
         {item.tech.map((tag, i) => (
-          <span key={i} className="exp-tag">{tag}</span>
+          <span key={i} className="exp-tech-badge-glass">{tag}</span>
         ))}
       </div>
     </div>

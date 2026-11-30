@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import profileImage from "../assets/selamsew.jpg";
 import { personalInfo } from "../data/portfolioData";
 import {
@@ -6,11 +7,37 @@ import {
   GitBranch,
   Globe2,
   Send,
+  Clock,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 function Hero() {
   const { t } = useTranslation();
+  const [roleIdx, setRoleIdx] = useState(0);
+  const [clock, setClock] = useState("");
+
+  // Cycle through roles every 3s
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRoleIdx((prev) => (prev + 1) % personalInfo.roles.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Live Addis Ababa clock
+  useEffect(() => {
+    const fmt = () =>
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "Africa/Addis_Ababa",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      }).format(new Date());
+    setClock(fmt());
+    const timer = setInterval(() => setClock(fmt()), 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
@@ -32,71 +59,64 @@ Email: ${personalInfo.email}
 Phone: ${personalInfo.phone}
 Location: ${personalInfo.location}
 Status: ${personalInfo.relocation}
-Globe: ${personalInfo.Globe}
-GitBranch: ${personalInfo.GitBranch}
+LinkedIn: ${personalInfo.Globe}
+GitHub: ${personalInfo.GitBranch}
 
 --------------------------------------------------------------------------------
 1. PROFESSIONAL PROFILE & SUMMARY
 --------------------------------------------------------------------------------
 B.Sc. graduate in Electrical and Computer Engineering, specializing in Computer Engineering,
 from Debre Markos University (July 2024). Currently serving as a System Administrator and
-User Support Officer at Tibeb Design and Build PLC, a position I have held since March 2025.
+User Support Officer at Tibeb Design and Build PLC, a position held since March 2025.
 
-Successfully completed intensive Full-Stack Software Development training at Addis Ababa
-University (AAU), further strengthening my knowledge and practical skills in modern software
-development and full-stack application development.
+Completed intensive Full-Stack Software Development training at Addis Ababa University (AAU).
 
 --------------------------------------------------------------------------------
 2. PROFESSIONAL EXPERIENCE
 --------------------------------------------------------------------------------
 [1] System Administrator & User Support Officer
     Tibeb Design and Build PLC | Ethiopia
-    Period: September 2025 – Present (Still Active)
-    • Ensuring continuous enterprise ERP platform stability, server availability, and LAN uptime.
-    • Delivering fast-tier technical user support across administrative departments.
-    • Managing local network switches/routers, enforcing backup schedules and access security.
+    Period: September 2025 - Present (Active)
+    * Maintained 100% ERP system uptime - zero unplanned downtime.
+    * Resolved Tier-1/2 technical incidents for 50+ users.
+    * Hardened local network: VLANs, access policies, vulnerability patches.
 
 [2] Database Associate / Administrator
     Tibeb Design and Build PLC | Ethiopia
-    Period: March 05, 2025 – September 2025 (6 Months Specialization)
-    • Administered MySQL relational schemas and MongoDB collections for enterprise ERP modules.
-    • Authored automated daily backup scripts and tuned indexing, eliminating duplicate records.
-    • Accelerated departmental reporting queries with optimized database indexing.
+    Period: March 2025 - September 2025
+    * Administered MySQL and MongoDB for enterprise ERP modules.
+    * Automated daily backup pipelines; zero data-loss record.
+    * Eliminated 100% of duplicate ERP records via table mapping.
 
-[3] Full-Stack Software Development Graduate & Ekub Circle Project Lead
-    Addis Ababa University (AAU) — Software Training Initiative
-    Period: Completed (2026)
-    • Architected and developed "Ekub Circle" rotating savings platform.
-    • Tech stack: JavaScript (ES6+), Node.js, Express, PostgreSQL, Tailwind CSS, Socket.io.
+[3] Full-Stack Software Development Graduate - Ekub Circle Project Lead
+    Addis Ababa University (AAU)
+    Period: Completed 2026
+    * Architected "Ekub Circle" rotating savings fintech platform.
+    * Stack: JavaScript (ES6+), Node.js, Express, PostgreSQL, Tailwind, Socket.io.
 
 [4] Full-Stack Web Developer (Freelance / Contract)
-    Period: 2024 – 2025
-    • Developed responsive web platforms, JWT authentication, and transactional email integrations.
-    • Architected TMS Core: Training Management System (ASP.NET Core 10, Angular 22, SignalR, EF Core).
-    • Architected TalentHub: Role-based mini job portal (React, TypeScript, Node.js, Express, MongoDB).
-    • Engineered Online Examination Portal: Timed testing & automated grading (React, Node.js, MongoDB).
-    • Developed Budget & Institutional Expense Management System (React, Node.js, MongoDB).
+    Period: 2024 - 2025
+    * Delivered five production web apps on schedule.
+    * TMS Core: ASP.NET Core 10, Angular 22, SignalR, EF Core.
+    * TalentHub: React, TypeScript, Node.js, Express, MongoDB.
+    * Online Exam Portal: React, Node.js, MongoDB - 1000+ concurrent submissions.
+    * Budget Management System: React, Node.js, MongoDB, Chart.js.
 
 --------------------------------------------------------------------------------
-3. EDUCATION & ACCREDITATIONS
+3. EDUCATION
 --------------------------------------------------------------------------------
-• Debre Markos University — College of Technology
-  Degree: Bachelor of Science in Electrical and Computer Engineering
-  Field of Study: Electrical and Computer Engineering (Computer stream)
-  Graduation Date: July 05, 2024 G.C.
-
-• Addis Ababa University (AAU)
-  Full-Stack Software Development Intensive Training (Completed 2026)
+* Debre Markos University - B.Sc. Electrical and Computer Engineering (July 2024)
+* Addis Ababa University (AAU) - Full-Stack Software Development (Completed 2026)
 
 --------------------------------------------------------------------------------
-4. TECHNICAL SKILLS & PROGRAMMING LANGUAGES
+4. TECHNICAL SKILLS
 --------------------------------------------------------------------------------
-• Languages: C#, .NET 10 / ASP.NET Core, JavaScript (ES6+), TypeScript, Python, C++, Java,
-             SQL (PostgreSQL / MySQL / SQL Server), PHP, Bash / Shell Scripting, HTML5 & CSS3.
-• Frameworks & Stacks: ASP.NET Core 10, Angular 22, React 19, Node.js, Express.js, SignalR,
-                       Entity Framework Core, Tailwind CSS v4, Mongoose ODM, Redux Toolkit, Socket.io.
-• Systems & Infrastructure: Linux Server, Windows Server, ERP Platforms, TCP/IP, CCNA,
-                            Docker, Git & GitBranch, Postman, Relational Schemas.
+* Languages: C#, .NET 10 / ASP.NET Core, JavaScript (ES6+), TypeScript, Python, C++,
+             Java, SQL (PostgreSQL / MySQL), PHP, Bash, HTML5 & CSS3
+* Frameworks: ASP.NET Core 10, Angular 22, React 19, Node.js, Express.js, SignalR,
+              EF Core, Tailwind CSS v4, Mongoose, Redux Toolkit, Socket.io
+* Systems: Linux Server, Windows Server, ERP Platforms, TCP/IP, CCNA,
+           Docker, Git & GitHub, Postman
 ================================================================================`;
 
     const blob = new Blob([cvText], { type: "text/plain;charset=utf-8" });
@@ -116,18 +136,28 @@ development and full-stack application development.
       <div className="hero-container">
         {/* LEFT COLUMN: TEXT CONTENT */}
         <div className="hero-content">
-          {/* AVAILABILITY PILL */}
-          <div className="availability-pill">
-            <span className="pulse-dot"></span>
-            <span>{t("hero.badge")}</span>
+          {/* TOP BADGES: clock + availability */}
+          <div className="hero-top-badges">
+            {clock && (
+              <div className="live-clock-pill">
+                <Clock size={13} />
+                <span>{t("hero.localTime")}</span>
+                <strong>{clock}</strong>
+              </div>
+            )}
+            <div className="availability-pill">
+              <span className="pulse-dot"></span>
+              <span>{t("hero.badge")}</span>
+            </div>
           </div>
 
           <h3 className="greeting-text">{t("hero.greeting")}</h3>
           <h1 className="hero-name">{t("hero.title")}</h1>
 
-          <p className="hero-role-subtitle">
-            Computer Engineer &amp; Full-Stack Developer
-          </p>
+          {/* ANIMATED ROLE TEXT */}
+          <div className="hero-role-animated" key={roleIdx}>
+            {personalInfo.roles[roleIdx]}
+          </div>
 
           <p className="hero-description">{t("hero.description")}</p>
 
@@ -158,8 +188,8 @@ development and full-stack application development.
               target="_blank"
               rel="noopener noreferrer"
               className="hero-social-icon"
-              aria-label="GitBranch Profile"
-              title="GitBranch"
+              aria-label="GitHub Profile"
+              title="GitHub"
             >
               <GitBranch size={18} />
             </a>
@@ -168,8 +198,8 @@ development and full-stack application development.
               target="_blank"
               rel="noopener noreferrer"
               className="hero-social-icon"
-              aria-label="Globe Profile"
-              title="Globe"
+              aria-label="LinkedIn Profile"
+              title="LinkedIn"
             >
               <Globe2 size={18} />
             </a>
@@ -186,18 +216,34 @@ development and full-stack application development.
           </div>
         </div>
 
-        {/* RIGHT COLUMN: CIRCULAR PHOTO + TECH PILLS */}
+        {/* RIGHT COLUMN: CIRCULAR PHOTO */}
         <div className="hero-photo-col">
-          <div className="hero-photo-ring">
-            <img
-              src={profileImage}
-              alt="Selamsew Alemu - Computer Engineer"
-              className="hero-photo-img"
-            />
+          <div className="hero-photo-ring-wrap">
+            <div className="hero-photo-ring">
+              <img
+                src={profileImage}
+                alt="Selamsew Alemu - Computer Engineer"
+                className="hero-photo-img"
+              />
+            </div>
+            {/* Floating tech pills around the photo — desktop only */}
+            <span className="hero-floating-pill hero-pill-top">
+              ⚛️ React 19
+            </span>
+            <span className="hero-floating-pill hero-pill-right" style={{ animationDelay: "0.75s" }}>
+              🐘 PostgreSQL
+            </span>
+            <span className="hero-floating-pill hero-pill-bottom" style={{ animationDelay: "1.5s" }}>
+              🔵 .NET Core
+            </span>
+            <span className="hero-floating-pill hero-pill-left" style={{ animationDelay: "0.4s" }}>
+              🟩 Node.js
+            </span>
           </div>
 
-          <div className="hero-tech-pills">
-            <span className="tech-pill">React</span>
+          {/* Mobile fallback pill row */}
+          <div className="hero-tech-pills-mobile">
+            <span className="tech-pill">React 19</span>
             <span className="tech-pill">Node.js</span>
             <span className="tech-pill">PostgreSQL</span>
             <span className="tech-pill">C# / .NET</span>

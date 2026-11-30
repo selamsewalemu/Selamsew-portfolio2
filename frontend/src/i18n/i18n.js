@@ -20,13 +20,13 @@ const resources = {
         hireMe: "Hire Me",
       },
       hero: {
-        badge: "Tibeb SysAdmin • AAU Full-Stack",
+        badge: "SysAdmin @ Tibeb • AAU Full-Stack Grad",
         greeting: "Hi, I'm",
         title: "SELAMSEW ALEMU",
         role: "Computer Engineer",
         subRole: "SysAdmin & IT Support | Full-Stack Developer",
         description:
-          "Computer Engineer building reliable ERP platforms, tuned databases, and modern full-stack web applications.",
+          "Computer Engineer keeping ERP uptime at 100% while shipping production full-stack applications — from PostgreSQL schemas to React UIs.",
         exploreProjects: "Projects",
         getInTouch: "Contact Me",
         downloadCV: "Download CV",
@@ -42,21 +42,21 @@ const resources = {
           projects: "Production Apps",
           projSub: "Web & Enterprise",
           uptime: "ERP Uptime",
-          uptimeSub: "High Availability",
+          uptimeSub: "Zero Downtime",
         },
       },
       about: {
         badge: "Overview",
         title: "About Me",
-        subtitle: "ERP Administration • Database Optimization • Full-Stack Web Development",
+        subtitle: "ERP Infrastructure • Database Engineering • Full-Stack Development",
         summaryTitle: "Executive Summary",
         summaryText1:
-          "Computer Engineer (DMU '24) serving as System Administrator & IT Support Officer at Tibeb Design & Build PLC.",
+          "B.Sc. Computer Engineer (DMU '24) serving as System Administrator at Tibeb Design & Build — responsible for 100% ERP uptime, network security, and enterprise database operations.",
         summaryText2:
-          "Certified Full-Stack Developer (AAU '26) with production experience in React, Node.js, and PostgreSQL.",
+          "AAU-certified Full-Stack Developer ('26) with five shipped production apps spanning React 19, Node.js, PostgreSQL, ASP.NET Core, and real-time Socket.io systems.",
         objectiveTitle: "Focus",
         objectiveText:
-          "Delivering secure, scalable, continuous uptime enterprise infrastructure and modern web applications.",
+          "Securing enterprise infrastructure while building the full-stack systems that run on top of it.",
         quickFacts: "Key Credentials",
         degree: "B.Sc. Computer Engineering (DMU '24)",
         specialization: "Computer Engineering Stream",
@@ -65,7 +65,7 @@ const resources = {
         currentRole: "SysAdmin @ Tibeb Design & Build (2025–Present)",
         location: "Addis Ababa, Ethiopia",
         languagesSpoken: "English & Amharic",
-        statusAvailable: "Full-Time, Remote & Consulting",
+        statusAvailable: "Open to Full-Time, Remote & Consulting Roles",
       },
       languages: {
         badge: "Languages",
@@ -91,12 +91,12 @@ const resources = {
       experience: {
         badge: "Career",
         title: "Experience",
-        subtitle: "Enterprise IT operations, database administration, and software development.",
+        subtitle: "From hardware labs to enterprise ERP to production web apps",
       },
       projects: {
         badge: "Portfolio",
         title: "Featured Projects",
-        subtitle: "Production web applications: fintech, enterprise training, exam engines, and ERP systems.",
+        subtitle: "Real systems. Real problems. Real solutions.",
         searchPlaceholder: "Search projects...",
         all: "All",
         viewLive: "Live Demo",
@@ -106,12 +106,12 @@ const resources = {
       education: {
         badge: "Accreditations",
         title: "Education",
-        subtitle: "Engineering degree, AAU software accreditation, and technical certifications.",
+        subtitle: "Engineering degree, AAU certification, and hands-on enterprise credentials",
       },
       contact: {
         badge: "Contact",
         title: "Let's Connect",
-        subtitle: "Available for engineering roles, ERP administration, and contract projects.",
+        subtitle: "Open to full-time roles, remote contracts, and consulting engagements",
         sendMessage: "Send Message",
         sending: "Sending...",
         fullName: "Your Name",
