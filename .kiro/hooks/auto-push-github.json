@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Auto Push to GitHub",
+      "trigger": "PostFileSave",
+      "description": "Automatically stages, commits, and pushes to GitHub whenever a source file is saved",
+      "matcher": "\\\\.(jsx|js|css|html|json|md|ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "cd \"c:\\Users\\HP\\.gemini\\antigravity\\scratch\\Selamsew-portfolio2\" ; $changed = git status --short ; if ($changed) { git add -A ; git commit -m \"auto: save changes $(Get-Date -Format 'yyyy-MM-dd HH:mm')\" ; git push origin main } else { Write-Host \"Nothing to push\" }",
+        "timeout": 60
+      }
+    }
+  ]
+}
