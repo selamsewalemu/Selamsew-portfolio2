@@ -1,1 +1,10 @@
-﻿{"verdict": "REJECTED", "blockers": ["Wrong phone number: portfolioData.js has +251-915-504-626 but required value is +251 091 550 4626", "Contact social buttons display literal icon component names (GitBranch, Globe) as visible UI text instead of GitHub and LinkedIn", "Contact form catch block sets status to success on API failure, silently losing user messages"]}
+﻿{
+  "verdict": "REJECTED",
+  "blockers": [
+    "Hero stat cards not rendered — personalInfo.stats is defined but Hero.jsx does not display it; spec explicitly requires stat cards in Hero.",
+    "Phone number format mismatch — spec says '+251 091 550 4626', stored value is '+251-915-504-626' (subscriber digits differ).",
+    "gh-pages not listed in package.json devDependencies — deploy script will fail on clean install.",
+    "Contact form silently swallows API errors as success — user cannot tell if message was delivered.",
+    "i18n is English-only — multi-language support requested by user is not implemented."
+  ]
+}
