@@ -102,8 +102,8 @@ function Education() {
                 Full-Stack Software Development Training
               </p>
               <div className="edu-dates-row">
-                <span className="edu-spec" style={{ color: "#ef4444" }}>
-                  Focus: Full-Stack Web &amp; PostgreSQL
+                <span className="edu-spec" style={{ color: "#374877" }}>
+                  Focus: Full-Stack Web &amp; Mobile App
                 </span>
                 <span className="edu-grad-date">
                   <Calendar size={15} />
@@ -114,9 +114,9 @@ function Education() {
           </div>
 
           <p className="edu-description">
-            Intensive training in modern web architecture, Node.js/Express REST APIs,
+            Intensive training in modern web architecture, Mobile app, Node.js/Express REST APIs,
             PostgreSQL schemas, and real-time Socket.io. Built signature capstone:{" "}
-            <strong>Ekub Circle</strong>.
+            <strong>Hackathon project : Ekub Circle</strong>.
           </p>
 
           {/* AAU COURSEWORK TAGS */}
@@ -171,7 +171,7 @@ function Education() {
                   <h4 className="cert-title">{cert.title}</h4>
                   <p
                     className="cert-issuer"
-                    style={isAAU ? { color: "#ef4444" } : {}}
+                    style={isAAU ? { color: "#4494ef" } : {}}
                   >
                     {cert.issuer}
                   </p>

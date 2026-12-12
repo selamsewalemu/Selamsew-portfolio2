@@ -8,14 +8,14 @@ export const personalInfo = {
     "Computer Engineer",
   ],
   tagline:
-    "Computer Engineer maintaining 100% ERP uptime at Tibeb while shipping full-stack production apps — PostgreSQL to React, C# to Node.js.",
+    "Computer Engineer maintaining ERP uptime at Tibeb while shipping full-stack production apps — PostgreSQL to React, C# to Node.js.",
   email: "selamsewdmu@gmail.com",
   phone: "+251-915-504-626",
   location: "Addis Ababa, Ethiopia",
   relocation: "Open to Remote & Global Relocation",
   GitBranch: "https://github.com/selamsewalemu",
   Globe: "https://linkedin.com/in/selamsew-alemu",
-  telegram: "https://t.me/selamsewalemu",
+  telegram: "https://t.me/selam2929",
   stats: [
     { label: "Current Role", value: "SysAdmin", subtitle: "ERP Platform @ Tibeb D&B" },
     { label: "Degree", value: "B.Sc. '24", subtitle: "Electrical & Computer Eng." },
@@ -28,7 +28,6 @@ export const programmingLanguages = [
   {
     name: "C#",
     level: "Advanced",
-    percentage: 88,
     category: ".NET & Backend",
     icon: "Code2",
     color: "#9b4993",
@@ -37,7 +36,6 @@ export const programmingLanguages = [
   {
     name: ".NET / ASP.NET Core",
     level: "Advanced",
-    percentage: 87,
     category: ".NET & Backend",
     icon: "Server",
     color: "#512bd4",
@@ -46,7 +44,6 @@ export const programmingLanguages = [
   {
     name: "JavaScript (ES6+)",
     level: "Advanced / Primary",
-    percentage: 94,
     category: "Full Stack",
     icon: "Code2",
     color: "#f7df1e",
@@ -55,7 +52,6 @@ export const programmingLanguages = [
   {
     name: "TypeScript",
     level: "Proficient",
-    percentage: 85,
     category: "Full Stack",
     icon: "FileCode",
     color: "#3178c6",
@@ -64,7 +60,6 @@ export const programmingLanguages = [
   {
     name: "Python",
     level: "Advanced",
-    percentage: 86,
     category: "Backend & Systems",
     icon: "Terminal",
     color: "#3776ab",
@@ -73,7 +68,6 @@ export const programmingLanguages = [
   {
     name: "C++",
     level: "Advanced",
-    percentage: 88,
     category: "Systems & Engineering",
     icon: "Cpu",
     color: "#00599c",
@@ -82,7 +76,6 @@ export const programmingLanguages = [
   {
     name: "Java",
     level: "Proficient",
-    percentage: 80,
     category: "Backend & Systems",
     icon: "Coffee",
     color: "#e76f00",
@@ -91,7 +84,6 @@ export const programmingLanguages = [
   {
     name: "SQL (PostgreSQL / MySQL)",
     level: "Advanced",
-    percentage: 92,
     category: "Database",
     icon: "Database",
     color: "#336791",
@@ -100,7 +92,6 @@ export const programmingLanguages = [
   {
     name: "PHP",
     level: "Intermediate",
-    percentage: 78,
     category: "Backend",
     icon: "Server",
     color: "#777bb4",
@@ -109,7 +100,6 @@ export const programmingLanguages = [
   {
     name: "Bash / Shell Scripting",
     level: "Proficient",
-    percentage: 85,
     category: "Infrastructure",
     icon: "TerminalSquare",
     color: "#4eaa25",
@@ -118,7 +108,6 @@ export const programmingLanguages = [
   {
     name: "HTML5 & CSS3 / Modern Web",
     level: "Expert",
-    percentage: 95,
     category: "Frontend",
     icon: "Layout",
     color: "#e34f26",
@@ -392,8 +381,8 @@ export const experience = [
     type: "Full-Time (Active)",
     badge: "Current Role",
     highlights: [
-      "Engineered zero-downtime ERP operations — 100% uptime sustained across all production servers.",
-      "Resolved 50+ Tier-1/2 incidents, cutting mean time-to-resolution by 50% through structured triage.",
+      "Engineered zero-downtime ERP operations —uptime sustained across all production servers.",
+      "Resolved 50+ Tier-1/2 incidents, cutting mean time-to-resolution by through structured triage.",
       "Hardened network perimeter: deployed VLAN segmentation, enforced access policies, and patched CVEs.",
       "Automated staff onboarding SOPs that reduced recurring support tickets by 30% within 90 days.",
     ],
@@ -642,16 +631,16 @@ export const educationData = {
       skills: "Full-Stack Web Engineering, Node.js, Express, PostgreSQL, Socket.io, REST APIs",
     },
     {
-      title: "Database Administration & Operations",
+      title: "Database Association",
       issuer: "Tibeb Design and Build PLC",
       date: "Mar 2025 – Sep 2025",
       skills: "MySQL, MongoDB, Schema Modeling, Query Tuning, Backups, Data Integrity",
     },
     {
-      title: "ERP System Administration & Support",
+      title: "System Administration & User Officer",
       issuer: "Tibeb Design and Build PLC",
       date: "Sep 2025 – Present",
-      skills: "ERP Deployment, DB Mapping, User Support, System Maintenance",
+      skills: "Junior Software Developer, ERP Deployment, DB Mapping, User Support, System Maintenance",
     },
     {
       title: "CCNA: Networking Essentials & Routing",
