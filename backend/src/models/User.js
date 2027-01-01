@@ -23,6 +23,13 @@ const userSchema = new mongoose.Schema(
       enum: ["admin", "editor", "user"],
       default: "admin",
     },
+    lastLogin: {
+      type: Date,
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
   },
   {
     timestamps: true,

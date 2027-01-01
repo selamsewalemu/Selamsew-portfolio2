@@ -7,6 +7,14 @@ import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
 
+// Security headers middleware
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-XSS-Protection", "1; mode=block");
+  next();
+});
+
 app.use(
   cors({
     origin: [
@@ -20,6 +28,32 @@ app.use(
   })
 );
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// In-memory rate limiter: max 5 requests per IP per 15 minutes
+const rateLimitStore = new Map();
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+
+function contactRateLimiter(req, res, next) {
+  const ip = req.ip || req.socket.remoteAddress || "unknown";
+  const now = Date.now();
+  const entry = rateLimitStore.get(ip);
+
+  if (!entry || now - entry.windowStart > RATE_LIMIT_WINDOW_MS) {
+    rateLimitStore.set(ip, { count: 1, windowStart: now });
+    return next();
+  }
+
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return res.status(429).json({
+      error: "Too many contact requests. Please wait 15 minutes before trying again.",
+    });
+  }
+
+  entry.count += 1;
+  return next();
+}
 
 app.get("/", (req, res) => {
   if (req.accepts("html")) {
@@ -108,7 +142,7 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "Backend is operational" });
 });
 
-app.use("/api/contact", contactRoutes);
+app.use("/api/contact", contactRateLimiter, contactRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
 

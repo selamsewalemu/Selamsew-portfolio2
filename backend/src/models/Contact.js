@@ -6,6 +6,7 @@ const contactSchema = new mongoose.Schema(
       type: String,
       required: [true, "Name is required"],
       trim: true,
+      maxlength: 100,
     },
     email: {
       type: String,
@@ -17,15 +18,24 @@ const contactSchema = new mongoose.Schema(
       type: String,
       default: "Portfolio Inquiry",
       trim: true,
+      maxlength: 200,
     },
     message: {
       type: String,
       required: [true, "Message content is required"],
+      maxlength: 2000,
     },
     status: {
       type: String,
       enum: ["new", "read", "replied"],
       default: "new",
+    },
+    ip: {
+      type: String,
+    },
+    createdAt: {
+      type: Date,
+      default: Date.now,
     },
   },
   {

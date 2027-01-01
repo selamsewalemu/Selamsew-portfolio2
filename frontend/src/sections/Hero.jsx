@@ -5,7 +5,7 @@ import {
   ArrowRight,
   Download,
   GitBranch,
-  Globe2,
+  Globe,
   Send,
   Clock,
   TrendingUp,
@@ -430,7 +430,7 @@ function Hero() {
               aria-label="LinkedIn Profile"
               title="LinkedIn"
             >
-              <Globe2 size={18} />
+              <Globe size={18} />
             </a>
             <a
               href={personalInfo.telegram}

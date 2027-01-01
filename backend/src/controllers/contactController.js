@@ -1,20 +1,35 @@
 import Contact from "../models/Contact.js";
 
-export const handleContactMessage = async (req, res) => {
-  const { name, email, subject, message } = req.body;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (!name || !email || !message) {
+function sanitize(str) {
+  if (typeof str !== "string") return "";
+  return str.trim().replace(/<[^>]*>/g, "");
+}
+
+export const handleContactMessage = async (req, res) => {
+  const rawName    = sanitize(req.body.name);
+  const rawEmail   = sanitize(req.body.email);
+  const rawSubject = sanitize(req.body.subject);
+  const rawMessage = sanitize(req.body.message);
+
+  if (!rawName || !rawEmail || !rawMessage) {
     return res.status(400).json({ error: "Name, email, and message are required." });
+  }
+
+  if (!EMAIL_REGEX.test(rawEmail)) {
+    return res.status(400).json({ error: "A valid email address is required." });
   }
 
   try {
     // 1. Try to save to database if MongoDB is connected
     try {
       const newContact = new Contact({
-        name,
-        email,
-        subject: subject || "Portfolio Inquiry",
-        message,
+        name: rawName,
+        email: rawEmail,
+        subject: rawSubject || "Portfolio Inquiry",
+        message: rawMessage,
+        ip: req.ip || req.socket.remoteAddress || "unknown",
       });
       await newContact.save();
     } catch (dbErr) {
@@ -32,22 +47,22 @@ export const handleContactMessage = async (req, res) => {
           },
           body: JSON.stringify({
             sender: {
-              name: `${name} (Portfolio Inquiry)`,
+              name: `${rawName} (Portfolio Inquiry)`,
               email: process.env.EMAIL_FROM || "no-reply@selamsew-portfolio.com",
             },
-            replyTo: { email, name },
+            replyTo: { email: rawEmail, name: rawName },
             to: [{ email: process.env.EMAIL_TO, name: "Selamsew Alemu" }],
-            subject: `[Portfolio] ${subject || "New Message"} from ${name}`,
-            textContent: `New message received from your portfolio:\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject || "N/A"}\nMessage:\n${message}`,
+            subject: `[Portfolio] ${rawSubject || "New Message"} from ${rawName}`,
+            textContent: `New message received from your portfolio:\n\nName: ${rawName}\nEmail: ${rawEmail}\nSubject: ${rawSubject || "N/A"}\nMessage:\n${rawMessage}`,
             htmlContent: `
               <div style="font-family: sans-serif; padding: 20px; line-height: 1.6; color: #1e293b;">
                 <h2 style="color: #2563eb;">New Portfolio Message Received</h2>
-                <p><strong>Sender Name:</strong> ${name}</p>
-                <p><strong>Email Address:</strong> <a href="mailto:${email}">${email}</a></p>
-                <p><strong>Subject:</strong> ${subject || "Portfolio Contact"}</p>
+                <p><strong>Sender Name:</strong> ${rawName}</p>
+                <p><strong>Email Address:</strong> <a href="mailto:${rawEmail}">${rawEmail}</a></p>
+                <p><strong>Subject:</strong> ${rawSubject || "Portfolio Contact"}</p>
                 <div style="background: #f1f5f9; padding: 15px; border-left: 4px solid #2563eb; border-radius: 4px;">
                   <p><strong>Message:</strong></p>
-                  <p>${message}</p>
+                  <p>${rawMessage}</p>
                 </div>
               </div>
             `,

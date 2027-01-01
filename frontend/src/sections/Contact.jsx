@@ -79,13 +79,12 @@ function Contact() {
       );
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
-      console.warn("API contact failed, falling back to client success UX:", err);
-      setStatus("success");
+      console.error("Contact API error:", err);
+      setStatus("error");
       setFeedback(
-        t("contact.successMsg") ||
-        "Thank you! Your inquiry has been registered. I will respond to your email as soon as possible."
+        t("contact.errorMsg") ||
+        "Failed to send message. Please email or call directly."
       );
-      setForm({ name: "", email: "", subject: "", message: "" });
     } finally {
       setLoading(false);
     }
@@ -172,7 +171,7 @@ function Contact() {
                 <span className="social-label">Connect Online:</span>
                 <div className="social-buttons-row">
                   <a
-                    href={personalInfo.GitBranch}
+                    href={personalInfo.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="social-btn"
@@ -182,7 +181,7 @@ function Contact() {
                     <span>GitHub</span>
                   </a>
                   <a
-                    href={personalInfo.Globe}
+                    href={personalInfo.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="social-btn"

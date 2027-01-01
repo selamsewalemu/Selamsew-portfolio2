@@ -25,7 +25,7 @@ function Footer() {
     <footer className="simple-footer">
       <div className="simple-footer-inner">
         <span className="footer-copyright">
-          &copy; {new Date().getFullYear()}{" "}
+          &copy; 2026{" "}
           <strong className="gradient-text">{personalInfo.name}</strong>. All
           rights reserved.
         </span>
@@ -42,7 +42,7 @@ function Footer() {
           ))}
           <div className="footer-social-row" style={{ marginLeft: "8px" }}>
             <a
-              href={personalInfo.GitBranch}
+              href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-social-circle"
@@ -52,7 +52,7 @@ function Footer() {
               <GitBranch size={16} />
             </a>
             <a
-              href={personalInfo.Globe}
+              href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-social-circle"

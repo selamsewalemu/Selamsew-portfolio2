@@ -15,6 +15,8 @@ export const personalInfo = {
   relocation: "Open to Remote & Global Relocation",
   GitBranch: "https://github.com/selamsewalemu",
   Globe: "https://linkedin.com/in/selamsew-alemu",
+  github: "https://github.com/selamsewalemu",
+  linkedin: "https://linkedin.com/in/selamsew-alemu",
   telegram: "https://t.me/selam2929",
   stats: [
     { label: "Current Role", value: "SysAdmin", subtitle: "ERP Platform @ Tibeb D&B" },
