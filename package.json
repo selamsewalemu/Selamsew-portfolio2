@@ -1,0 +1,13 @@
+{
+  "name": "selamsew-portfolio",
+  "version": "1.0.0",
+  "description": "Selamsew Alemu Portfolio — root package for Render deployment",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "build": "cd backend && npm install",
+    "install-all": "cd backend && npm install && cd ../frontend && npm install"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,5 +1,5 @@
 services:
-  # 1. Backend API Web Service
+  # ── Backend API ───────────────────────────────────────────
   - type: web
     name: selamsew-portfolio-backend
     runtime: node
@@ -10,12 +10,20 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PORT
+        value: 5000
       - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: BREVO_API_KEY
         sync: false
       - key: EMAIL_TO
         value: selamsewdmu@gmail.com
+      - key: EMAIL_FROM
+        value: no-reply@selamsew-portfolio.com
 
-  # 2. Frontend React & Vite Static Site
+  # ── Frontend Static Site ──────────────────────────────────
   - type: web
     name: selamsew-portfolio-frontend
     runtime: static
@@ -29,4 +37,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        value: https://selamsew211-1.onrender.com/api
+        value: https://selamsew-portfolio-backend.onrender.com/api
