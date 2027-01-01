@@ -3,6 +3,7 @@ import cors from "cors";
 import contactRoutes from "./routes/contactRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 const app = express();
 
@@ -110,5 +111,9 @@ app.get("/api/health", (req, res) => {
 app.use("/api/contact", contactRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
+
+// Global error handlers (must be last)
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;

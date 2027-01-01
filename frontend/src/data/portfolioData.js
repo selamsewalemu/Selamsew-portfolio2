@@ -2,7 +2,7 @@ export const personalInfo = {
   name: "Selamsew Alemu",
   title: "Electrical & Computer Engineer",
   roles: [
-    "SysAdmin & IT Support",
+    "SysAdmin and IT Support",
     "Full-Stack Developer",
     "Database Administrator",
     "Computer Engineer",
@@ -18,7 +18,7 @@ export const personalInfo = {
   telegram: "https://t.me/selam2929",
   stats: [
     { label: "Current Role", value: "SysAdmin", subtitle: "ERP Platform @ Tibeb D&B" },
-    { label: "Degree", value: "B.Sc. '24", subtitle: "Electrical & Computer Eng." },
+    { label: "Degree", value: "B.Sc. '24", subtitle: "Electrical and Computer Eng." },
     { label: "Certified", value: "AAU '26", subtitle: "Full-Stack Web Engineering" },
     { label: "ERP Uptime", value: "100%", subtitle: "Zero Unplanned Downtime" },
   ],
